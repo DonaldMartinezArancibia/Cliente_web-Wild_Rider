@@ -6,6 +6,7 @@ import { useLocalizedQuery } from "../../hooks/useLocalizedQuery"
 import { useContentLangKey } from "../../context/siteData"
 import SubmitDialog from "../ui/SubmitDialog"
 import PriceTable from "../ui/PriceTable"
+import { RECAPTCHA_SITE_KEY } from "../../config/recaptcha"
 import OptimizedImage from "../ui/OptimizedImage"
 import { useCarQuoteForm } from "../../hooks/useCarQuoteForm"
 import {
@@ -183,7 +184,7 @@ const CarQuoteForm = ({ apolloData, pageContext }) => {
         <div className="relative captcha">
           <ReCAPTCHA
             ref={captcha}
-            sitekey="6Lf0V-0nAAAAAEENM44sYr38XhTfqXbPoGJNZ651"
+            sitekey={RECAPTCHA_SITE_KEY}
             hl={contentLangKey || locale}
             onChange={onChange}
             className="flex my-2 justify-evenly lg:justify-start"
